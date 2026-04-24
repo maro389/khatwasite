@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/kha.png') }}">
+
+    <title>التحقق من البريد - منصة خطوة التعليمية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        body {
+            background: #0b0f1a;
+            background-image: radial-gradient(circle at 30% 10%, #1a1f2e 0%, #0b0f1a 100%);
+            color: #f0f3fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .card {
+            background: rgba(20, 25, 40, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 32px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+        }
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .card .subtitle {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1.8rem;
+        }
+        .code-input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1.5rem;
+            background: #1e1f2e;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            color: white;
+            outline: none;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            transition: all 0.2s;
+        }
+        .code-input:focus {
+            border-color: #6366f1;
+            background: #252a3c;
+        }
+        button {
+            width: 100%;
+            padding: 0.9rem;
+            background: #6366f1;
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background: #4f52e0;
+            transform: scale(0.98);
+        }
+        .resend-link {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+        }
+        .resend-link a {
+            color: #a5b4fc;
+            text-decoration: none;
+        }
+        .resend-link a:hover {
+            color: #c084fc;
+            text-decoration: underline;
+        }
+        .alert {
+            padding: 0.75rem;
+            border-radius: 20px;
+            margin-bottom: 1.2rem;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        .alert-info {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+        }
+        .alert-danger {
+            background: rgba(248, 113, 113, 0.15);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            color: #f87171;
+        }
+        .alert-success {
+            background: rgba(52, 211, 153, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: #34d399;
+        }
+        .back-link {
+            margin-top: 1rem;
+        }
+        .back-link a {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+        .back-link a:hover {
+            color: #cbd5e1;
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🔐 تحقق من بريدك</h2>
+        <div class="subtitle">أدخل الرمز المكون من 6 أرقام المرسل إلى بريدك الإلكتروني</div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category if category in ['info', 'danger', 'success'] else 'info' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+        
+        <form method="POST" action="{{ url_for('verify_email') }}">
+            <input type="text" class="code-input" name="code" placeholder="000000" maxlength="6" inputmode="numeric" pattern="\d{6}" required autofocus>
+            <button type="submit">تحقق</button>
+        </form>
+        
+        <div class="resend-link">
+            <span>لم يصلك الرمز؟</span> <a href="{{ url_for('resend_code') }}">إعادة الإرسال</a>
+        </div>
+        
+        <hr>
+        <div class="back-link">
+            <a href="{{ url_for('signup_page') }}">← العودة إلى التسجيل</a>
+        </div>
+    </div>
+</body>
+</html>

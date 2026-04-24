@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/kha.png') }}">
+
+        <title>منصة خطوة التعليميه </title>
+    <style>
+        :root {
+            --bg-main: #0b0f1a;
+            --bg-gradient: radial-gradient(circle at 30% 10%, #1a1f2e 0%, #0b0f1a 100%);
+            --card-bg: rgba(20, 25, 40, 0.6);
+            --text-main: #f0f3fa;
+            --text-muted: #9ca3af;
+            --accent: #6366f1;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --nav-bg: rgba(10, 14, 23, 0.85);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body {
+            background: var(--bg-main);
+            background-image: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 6%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a5b4fc, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+        .menu-toggle {
+            display: none;
+            background: rgba(99,102,241,0.15);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.5rem 0.8rem;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+            background: rgba(99,102,241,0.2);
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 1px solid var(--border-color);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #a5b4fc, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        hr {
+            width: 80px;
+            margin: 1rem auto;
+            border: 1px solid var(--accent);
+        }
+        ol {
+            padding-right: 1.5rem;
+            line-height: 1.8;
+        }
+        li {
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.03);
+            padding: 1rem;
+            border-radius: 20px;
+        }
+        .btn {
+            display: block;
+            width: fit-content;
+            margin: 2rem auto 0;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 5%;
+                right: 5%;
+                flex-direction: column;
+                background: rgba(10,14,23,0.96);
+                backdrop-filter: blur(20px);
+                border-radius: 28px;
+                padding: 1.5rem;
+                display: none;
+                z-index: 999;
+            }
+            .nav-links.active { display: flex; }
+            .container { margin: 1rem; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">خطوة أكاديمي</div>
+        <div class="nav-right">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                {# لو المستخدم مسجل دخول، تظهر له روابط حسابه #}
+                {% if session.get('user') %}
+                <li><a href="{{ url_for('index') }}">الصفحه الرئيسية</a></li>
+                    <li><a href="{{ url_for('profile') }}">حسابي</a></li>
+                    <li><a href="{{ url_for('contact') }}">تواصل</a></li>
+                    <li><a href="{{ url_for('logout') }}">تسجيل خروج</a></li>
+                {% else %}
+                    {# هنا يتم إخفاء "إنشاء حساب" و "تسجيل دخول" تلقائياً لما يكون في جلسة دخول #}
+                    <li><a href="{{ url_for('signup_page') }}">إنشاء حساب</a></li>
+                    <li><a href="{{ url_for('login_page') }}">تسجيل دخول</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>ازاي تبدأ برمجة صح؟</h1>
+        <hr>
+        <ol>
+            <li>في أكاديمية خطوة، بنساعدك تبدأ تفهم أساسيات المنطق البرمجي بشكل بسيط وواضح. وبنبدأ معاك بلغة <strong>بايثون</strong>، لأنها من أسهل لغات البرمجة وبتساعدك تفكر بطريقة صحيحة وتحل المشكلات. وده هيمهدلك تتعلم لغات تانية زي <strong>JavaScript</strong>.</li>
+            <li>بعد كده هنتعلم <strong>HTML</strong>، ودي اللغة اللي بتستخدم لبناء هيكل الموقع من الصفر.</li>
+            <li>بعدها <strong>CSS</strong>، وهي المسؤولة عن شكل وتصميم الموقع وبتخليه جذاب ومنظم.</li>
+            <li>وبعدها <strong>JavaScript</strong>، ودي اللي بتخلي الموقع تفاعلي ويتجاوب مع المستخدم.</li>
+            <li>لازم تعرف إن بايثون ممكن تُستخدم في تطوير المواقع، لكن مش بدل HTML و CSS و JavaScript، بل بتشتغل في الخلفية (Back-End) عشان تدير البيانات والمنطق الخاص بالموقع باستخدام أدوات زي <strong>Flask</strong> أو <strong>Django</strong>.</li>
+        </ol>
+        <a href="{{ url_for('index') }}" class="btn">الصفحة السابقة</a>
+    </div>
+    <script>
+        const toggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('navLinks');
+        if(toggle) toggle.addEventListener('click', () => nav.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => nav.classList.remove('active')));
+    </script>
+</body>
+</html>

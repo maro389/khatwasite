@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if action == 'add' %}إضافة كورس جديد{% else %}تعديل الكورس: {{ course.name }}{% endif %} - لوحة الأدمن</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kha.png') }}">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px 15px;
+            background:
+                radial-gradient(circle at top right, rgba(99,102,241,.25), transparent 35%),
+                radial-gradient(circle at bottom left, rgba(168,85,247,.25), transparent 35%),
+                linear-gradient(135deg, #020617 0%, #0f172a 50%, #020617 100%);
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 35px;
+            padding: 45px;
+            box-shadow:
+                0 25px 50px rgba(0,0,0,0.45),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 35px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+        .flash-message {
+            padding: 18px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 700;
+            color: white;
+            animation: slideDown .4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: #f8fafc;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 18px 24px;
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 22px;
+            background: rgba(30, 41, 59, 0.85);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #8b5cf6;
+            box-shadow:
+                0 0 0 4px rgba(139,92,246,0.15),
+                0 10px 30px rgba(139,92,246,0.15);
+            transform: translateY(-2px);
+        }
+
+        input[readonly] {
+            background: rgba(51, 65, 85, 0.9) !important;
+            cursor: not-allowed;
+            opacity: .8;
+        }
+
+        textarea {
+            min-height: 300px;
+            resize: vertical;
+            line-height: 1.9;
+        }
+
+        small {
+            display: block;
+            margin-top: 10px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        code {
+            background: rgba(99,102,241,0.15);
+            color: #c4b5fd;
+            padding: 3px 10px;
+            border-radius: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 16px 38px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            box-shadow: 0 12px 30px rgba(99,102,241,0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 35px rgba(99,102,241,0.45);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #c4b5fd;
+            border: 2px solid rgba(139,92,246,0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139,92,246,0.15);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        hr {
+            margin: 45px 0 25px;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to left, transparent, rgba(255,255,255,0.15), transparent);
+        }
+
+        .info-box {
+            background: linear-gradient(
+                135deg,
+                rgba(59,130,246,0.12),
+                rgba(139,92,246,0.12)
+            );
+            border: 1px solid rgba(99,102,241,0.25);
+            padding: 22px;
+            border-radius: 24px;
+            color: #cbd5e1;
+            line-height: 1.9;
+            font-size: 0.95rem;
+        }
+
+        .required {
+            color: #f87171;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 30px 22px;
+                border-radius: 28px;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>
+        {% if action == 'add' %}
+            إضافة كورس جديد
+        {% else %}
+            ✏️ تعديل الكورس: {{ course.name }}
+        {% endif %}
+    </h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>
+                🏷️ اسم الكورس
+                <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ course.name if course else '' }}"
+                required
+                placeholder="مثال: python"
+                {% if action == 'edit' %}readonly{% endif %}
+            >
+
+            <small>
+                {% if action == 'add' %}
+                    يستخدم في الرابط:
+                    <code>/course/اسم-الكورس</code>
+                {% else %}
+                    لا يمكن تغيير اسم الكورس بعد إنشائه.
+                {% endif %}
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label>📝 وصف مختصر</label>
+            <input
+                type="text"
+                name="description"
+                value="{{ course.description if course else '' }}"
+                placeholder="اكتب وصفاً جذاباً للكورس"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>🖼️ رابط صورة الكورس</label>
+            <input
+                type="url"
+                name="image_url"
+                value="{{ course.image_url if course else '' }}"
+                placeholder="https://example.com/image.png"
+            >
+            <small>اترك هذا الحقل فارغاً لاستخدام الصورة الافتراضية.</small>
+        </div>
+
+        <div class="form-group">
+            <label>📚 محتوى الكورس الكامل</label>
+            <textarea
+                name="content"
+                placeholder="اكتب محتوى الكورس بالتفصيل هنا... يمكنك استخدام HTML بالكامل."
+            >{% if course %}{{ course.content | safe }}{% endif %}</textarea>
+
+            <small>
+                يدعم HTML بالكامل لإضافة:
+                العناوين، الصور، الفيديوهات، الروابط، والجداول.
+            </small>
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">
+                💾 حفظ الكورس
+            </button>
+
+            <a href="{{ url_for('admin_courses') }}" class="btn btn-secondary">
+                ↩️ العودة
+            </a>
+        </div>
+
+    </form>
+
+    <hr>
+
+    <div class="info-box">
+        💡 <strong>معلومة مهمة:</strong><br>
+        عند تعديل الكورس، سيتم تحديث جميع البيانات فوراً،
+        بينما يبقى اسم الكورس ثابتاً للحفاظ على الروابط وعدم فقدان المحتوى.
+    </div>
+
+</div>
+
+</body>
+</html>

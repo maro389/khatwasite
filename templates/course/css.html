@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة خطوة التعليميه </title>
+
+    <!-- 🔥 Favicon -->
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/kha.png') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+        }
+
+        /* 🔥 Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0a1a2f;
+            padding: 10px 20px;
+        }
+
+        /* 🔥 Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo span {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* 🔥 Links */
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #4da6ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <!-- 🔥 اللوجو -->
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/KHATWA.png') }}" alt="Khatwa Logo">
+
+            <span>خطوة</span>
+        </div>
+
+        <!-- 🔥 لينكات -->
+        <div class="nav-links">
+            <a href="/">الرئيسية</a>
+            <a href="/courses">الكورسات</a>
+            <a href="/login">تسجيل الدخول</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

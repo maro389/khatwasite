@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>إدارة المستخدمين - لوحة الأدمن</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kha.png') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #0b0f1a;
+            color: #e2e8f0;
+            padding: 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: rgba(15, 20, 35, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 1rem 1.5rem;
+            border-radius: 32px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #6366f1;
+            color: #a5b4fc;
+        }
+
+        .btn-outline:hover {
+            background: #6366f1;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        .btn-warning {
+            background: #f59e0b;
+        }
+        .btn-warning:hover {
+            background: #d97706;
+        }
+        .btn-success {
+            background: #10b981;
+        }
+
+        /* search & add form */
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            background: rgba(20, 25, 45, 0.5);
+            padding: 1rem;
+            border-radius: 28px;
+            align-items: center;
+        }
+        .search-bar input {
+            flex: 1;
+            background: #1e1f2e;
+            border: 1px solid #334155;
+            padding: 0.7rem 1rem;
+            border-radius: 40px;
+            color: white;
+            outline: none;
+        }
+        .search-bar input:focus {
+            border-color: #6366f1;
+        }
+
+        /* add user form */
+        .add-user-form {
+            background: rgba(20, 25, 45, 0.6);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(99,102,241,0.3);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .form-grid input, .form-grid select {
+            background: #1e1f2e;
+            border: 1px solid #334155;
+            padding: 0.7rem;
+            border-radius: 28px;
+            color: white;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #cbd5e1;
+        }
+
+        /* table */
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(15, 20, 35, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        .users-table th, .users-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .users-table th {
+            background: #1e1f2e;
+            color: #a5b4fc;
+            font-weight: 600;
+        }
+        .users-table tr:hover {
+            background: rgba(99,102,241,0.1);
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .badge-admin {
+            background: #8b5cf6;
+            color: white;
+        }
+        .badge-banned {
+            background: #ef4444;
+            color: white;
+        }
+        .badge-user {
+            background: #334155;
+            color: #cbd5e1;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            body { padding: 0.8rem; }
+            .users-table, .users-table thead, .users-table tbody, .users-table tr, .users-table td {
+                display: block;
+            }
+            .users-table thead {
+                display: none;
+            }
+            .users-table tr {
+                margin-bottom: 1rem;
+                border: 1px solid rgba(255,255,255,0.1);
+                border-radius: 20px;
+                padding: 0.8rem;
+            }
+            .users-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+                border-bottom: 1px dashed rgba(255,255,255,0.1);
+                padding: 0.6rem 0;
+            }
+            .users-table td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #a5b4fc;
+                margin-left: 1rem;
+            }
+            .action-buttons {
+                justify-content: flex-start;
+            }
+        }
+
+        .flash-message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 28px;
+            text-align: center;
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+<!-- Users Table -->
+<div style="overflow-x: auto;">
+    <table class="users-table" id="usersTable">
+
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>الاسم الكامل</th>
+                <th>البريد الإلكتروني</th>
+                <th>الصلاحية</th>
+                <th>الحالة</th>
+                <th>آخر نشاط</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <td data-label="المعرف">{{ user.id }}</td>
+                <td data-label="الاسم">{{ user.firstname }} {{ user.lastname }}</td>
+                <td data-label="البريد">{{ user.email }}</td>
+
+                <td data-label="الصلاحية">
+                    {% if user.is_admin %}
+                        <span class="badge badge-admin">أدمن</span>
+                    {% else %}
+                        <span class="badge badge-user">مستخدم</span>
+                    {% endif %}
+                </td>
+
+                <td data-label="الحالة">
+                    {% if user.is_banned %}
+                        <span class="badge badge-banned">محظور</span>
+                    {% else %}
+                        <span class="badge badge-user">نشط</span>
+                    {% endif %}
+                </td>
+
+                <td data-label="آخر نشاط">
+                    {{ user.last_seen or 'غير معروف' }}
+                </td>
+
+                <td data-label="الإجراءات" class="action-buttons">
+
+                    <!-- Toggle Admin -->
+                    <a href="{{ url_for('admin_toggle_admin', user_id=user.id) }}"
+                       class="btn btn-sm {{ 'btn-outline' if not user.is_admin else 'btn-warning' }}"
+                       onclick="return confirm('هل تريد تغيير صلاحية الأدمن؟')">
+                        {% if user.is_admin %}⭐ إلغاء الأدمن{% else %}⭐ ترقية لأدمن{% endif %}
+                    </a>
+
+                    <!-- Toggle Ban (FIXED) -->
+<a href="{{ url_for('admin_toggle_ban', user_id=user.id) }}"
+   class="btn btn-sm {{ 'btn-danger' if not user.is_banned else 'btn-success' }}"
+   data-banned="{{ user.is_banned }}"
+   onclick="return handleBan(this)">
+
+   {% if user.is_banned %}
+       🔓 إلغاء الحظر
+   {% else %}
+       ⛔ حظر
+   {% endif %}
+
+</a>
+
+
+
+                    <!-- Delete -->
+                    <a href="{{ url_for('admin_delete_user', user_id=user.id) }}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirmDelete()">
+                        🗑️ حذف
+                    </a>
+
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7" style="text-align: center;">لا يوجد مستخدمون بعد</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+<!-- JS CLEAN FIXED -->
+<script>
+function filterUsers() {
+    const filter = document.getElementById("searchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("#usersTable tbody tr");
+
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+}
+
+function confirmBan(isBanned) {
+    return confirm(
+        isBanned
+            ? "هل تريد إلغاء الحظر؟"
+            : "هل تريد حظر هذا المستخدم؟"
+    );
+}
+
+function confirmDelete() {
+    return confirm("هل أنت متأكد من حذف المستخدم نهائياً؟");
+}
+</script>
+
+</script>
+</body>
+</html>

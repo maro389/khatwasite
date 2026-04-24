@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعدادات الموقع - لوحة الأدمن</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kha.png') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .flash-success { background:#10b981; }
+.flash-danger { background:#ef4444; }
+.flash-info { background:#3b82f6; }
+
+        body {
+            background: #0b0f1a;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .settings-container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(20, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 2rem;
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .setting-item {
+            background: rgba(0,0,0,0.25);
+            padding: 1rem;
+            border-radius: 24px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .setting-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #a5b4fc;
+        }
+        .setting-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+        }
+        .toggle-switch input {
+            width: 50px;
+            height: 24px;
+            appearance: none;
+            background: #334155;
+            border-radius: 30px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .toggle-switch input:checked {
+            background: #10b981;
+        }
+        .toggle-switch input::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            transition: 0.2s;
+        }
+        .toggle-switch input:checked::before {
+            transform: translateX(26px);
+        }
+        .btn {
+            display: inline-block;
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #6366f1;
+            color: #a5b4fc;
+            margin-right: 1rem;
+        }
+        .btn-outline:hover {
+            background: #6366f1;
+            color: white;
+        }
+        .flash-message {
+            margin-bottom: 1.2rem;
+            padding: 0.8rem;
+            border-radius: 28px;
+            text-align: center;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border-color: rgba(255,255,255,0.1);
+        }
+        @media (max-width: 550px) {
+            body { padding: 1rem; }
+            .settings-container { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="settings-container">
+    <h2>⚙️ إعدادات الموقع</h2>
+
+
+<div class="flash-message flash-{{ category }}">
+    {{ message }}
+</div>
+
+
+
+    <form method="POST">
+        <div class="setting-item">
+            <div class="setting-title">🔒 تعطيل التسجيل</div>
+            <div class="setting-desc">إذا قمت بتفعيل هذا الخيار، لن يتمكن المستخدمون الجدد من إنشاء حسابات. يمكن للأدمن فقط إضافة مستخدمين.</div>
+            <div class="toggle-switch">
+                <label style="font-weight: normal;">تعطيل التسجيل:</label>
+                <input type="checkbox" name="disable_signup" {% if disable_signup %}checked{% endif %}>
+            </div>
+        </div>
+
+        <div class="btn-group" style="display: flex; justify-content: center; gap: 1rem;">
+            <button type="submit" class="btn">💾 حفظ الإعدادات</button>
+            <a href="{{ url_for('admin_panel') }}" class="btn btn-outline">↩️ العودة للوحة</a>
+        </div>
+    </form>
+    <hr>
+    <div style="text-align: center; font-size: 0.8rem; color: #6c727f;">
+        سيتم تطبيق التغييرات فوراً.
+    </div>
+</div>
+</body>
+</html>

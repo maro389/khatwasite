@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/kha.png') }}">
+
+        <title>منصة خطوة التعليميه </title>
+    <style>
+        :root {
+            --bg-main: #0b0f1a;
+            --bg-gradient: radial-gradient(circle at 30% 10%, #1a1f2e 0%, #0b0f1a 100%);
+            --card-bg: rgba(20, 25, 40, 0.6);
+            --text-main: #f0f3fa;
+            --text-muted: #9ca3af;
+            --accent: #6366f1;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --nav-bg: rgba(10, 14, 23, 0.85);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body {
+            background: var(--bg-main);
+            background-image: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 6%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a5b4fc, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .menu-toggle {
+            display: none;
+            background: rgba(99,102,241,0.15);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.5rem 0.8rem;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+            background: rgba(99,102,241,0.2);
+        }
+        .search-wrapper {
+            margin: 3rem auto 2rem;
+            padding: 0 1rem;
+            max-width: 550px;
+        }
+        .search-box {
+            display: flex;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 6px 6px 6px 22px;
+            backdrop-filter: blur(8px);
+        }
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            outline: none;
+        }
+        .search-box button {
+            background: var(--accent);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 24px;
+            color: white;
+            cursor: pointer;
+        }
+        #noResults {
+            text-align: center;
+            color: #f87171;
+            display: none;
+            margin: 1rem;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
+            padding: 2rem 6% 5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .cards {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 32px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            transition: 0.3s;
+        }
+        .cards:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: var(--accent);
+            background: rgba(99,102,241,0.08);
+            }
+        .cards img {
+            width: 70px;
+            margin-bottom: 1.2rem;
+            transition: all 0.4s ease;
+        }
+        .cards:hover img {
+            transform: translateY(-10px) scale(1.25) rotate(4deg);
+            filter: drop-shadow(0px 10px 20px rgba(99,102,241,0.4));
+        }
+        .cards h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .cards p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .cards a {
+            display: inline-block;
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            background: var(--accent);
+            color: white;
+            transition: 0.2s;
+        }
+        .cards a:hover {
+            opacity: 0.9;
+            transform: scale(0.98);
+        }
+        .flash-container {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            width: 90%;
+            max-width: 500px;
+        }
+        .flash {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+        .flash.success { background: #16a34a; }
+        .flash.danger { background: #dc2626; }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 5%;
+                right: 5%;
+                flex-direction: column;
+                background: rgba(10,14,23,0.96);
+                border-radius: 28px;
+                padding: 1.5rem;
+                display: none;
+                z-index: 999;
+            }
+            .nav-links.active { display: flex; }
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">خطوة أكاديمي</div>
+    <div class="nav-right">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <ul class="nav-links" id="navLinks">
+            {% if session.user %}
+                <li><a href="{{ url_for('profile') }}">حسابي</a></li>
+                <li><a href="{{ url_for('how_to_start') }}">ازاي تبدأ</a></li>
+                <li><a href="{{ url_for('contact') }}">تواصل</a></li>
+                
+                <li><a href="{{ url_for('logout') }}">تسجيل خروج</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login_page') }}">تسجيل دخول</a></li>
+                <li><a href="{{ url_for('signup_page') }}">إنشاء حساب</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+    {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<div class="search-wrapper">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن كورس...">
+        <button id="searchBtn">🔍</button>
+    </div>
+</div>
+<div id="noResults">❌ لا توجد نتائج</div>
+
+<div class="container" id="coursesContainer">
+    {% for course in courses %}
+    <div class="cards" data-name="{{ course.name }}">
+        <img src="{{ course.image_url }}" alt="{{ course.name }}">
+        <h2>{{ course.name|title }}</h2>
+        <p>{{ course.description[:50] }}{% if course.description|length > 50 %}...{% endif %}</p>
+        <a href="{{ url_for('course', name=course.name) }}">ابدأ</a>
+
+    </div>
+    {% endfor %}
+</div>
+<script>
+    // Toggle mobile menu
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    if(toggle) {
+        toggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+    }
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            nav.classList.remove('active');
+        });
+    });
+
+    // Search filter
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const cards = document.querySelectorAll('.cards');
+    const noResultsDiv = document.getElementById('noResults');
+
+    function filterCourses() {
+        const term = searchInput.value.toLowerCase().trim();
+        let anyVisible = false;
+        cards.forEach(card => {
+            const title = card.querySelector('h2').innerText.toLowerCase();
+            if (title.includes(term)) {
+                card.style.display = '';
+                anyVisible = true;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        noResultsDiv.style.display = anyVisible ? 'none' : 'block';
+    }
+
+    searchBtn.addEventListener('click', filterCourses);
+    searchInput.addEventListener('keyup', filterCourses);
+</script>
+
+</body>
+</html>

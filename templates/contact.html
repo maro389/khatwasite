@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/kha.png') }}">
+
+        <title>منصة خطوة التعليميه </title>
+    <!-- Font Awesome 6 (Free) للأيقونات الرسمية للمنصات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Tajawal', 'Arial', system-ui, sans-serif;
+            background: #0b0f1a;
+            color: #fff;
+            text-align: right;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #6366f1;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a5b4fc, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 25px 20px;
+            border-radius: 28px;
+            text-align: center;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(99,102,241,0.15);
+            border-color: rgba(99,102,241,0.4);
+        }
+
+        /* تنسيق الأيقونات (اللوجوهات) */
+        .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            color: #cbd5ff;
+        }
+
+        h3 {
+            margin: 12px 0 8px;
+            font-size: 1.3rem;
+        }
+
+        p {
+            color: #b9c3db;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .card a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 8px 18px;
+            background: #6366f1;
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            transition: 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .card a i {
+            font-size: 0.9rem;
+        }
+
+        .card a:hover {
+            background: #4f46e5;
+            transform: scale(1.02);
+        }
+
+        .home-btn {
+            display: block;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .home-btn a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #22c55e;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .home-btn a:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+        }
+
+        /* تنسيق للروابط بشكل عام */
+        a {
+            text-decoration: none;
+        }
+
+        /* تحسين للشاشات الصغيرة */
+        @media (max-width: 650px) {
+            .container {
+                margin: 30px 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .cards {
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>تواصل معنا</h1>
+
+    <div class="cards">
+        <!-- بوت التواصل (Telegram/Discord/whatever) مع أيقونة روبوت -->
+        <div class="card">
+            <div class="icon"><i class="fas fa-robot"></i></div>
+            <h3>البوت التفاعلي</h3>
+            <p>تواصل مع بوت الدعم الفوري</p>
+            <a href="https://t.me/your_bot_link" target="_blank">
+                <i class="fab fa-telegram"></i> افتح البوت
+            </a>
+        </div>
+
+        <!-- YouTube -->
+        <div class="card">
+            <div class="icon"><i class="fab fa-youtube"></i></div>
+            <h3>يوتيوب</h3>
+            <p>قناتنا على يوتيوب – دروس وشروحات</p>
+            <a href="https://youtube.com/@khatwaacademy" target="_blank">
+                <i class="fab fa-youtube"></i> زور القناة
+            </a>
+        </div>
+
+        <!-- TikTok -->
+        <div class="card">
+            <div class="icon"><i class="fab fa-tiktok"></i></div>
+            <h3>تيك توك</h3>
+            <p>تابعنا لمحتوى تقني سريع</p>
+            <a href="https://tiktok.com/@khatwaacademy" target="_blank">
+                <i class="fab fa-tiktok"></i> تابعنا
+            </a>
+        </div>
+
+        <!-- Instagram -->
+        <div class="card">
+            <div class="icon"><i class="fab fa-instagram"></i></div>
+            <h3>إنستجرام</h3>
+            <p>آخر الأخبار والأنشطة</p>
+            <a href="https://instagram.com/khatwaacademy" target="_blank">
+                <i class="fab fa-instagram"></i> زر الحساب
+            </a>
+        </div>
+    </div>
+
+    <!-- زر العودة للرئيسية -->
+    <div class="home-btn">
+        <a href="/index">
+            <i class="fas fa-arrow-right"></i> العودة للصفحة الرئيسية
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

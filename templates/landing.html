@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>منصة خطوة التعليميه </title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='images/kha.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='images/kha.png') }}">
+
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body {
+            background: radial-gradient(circle at 30% 10%, #0a0f1e, #03060c);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(20, 25, 45, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 3rem 2rem;
+            border: 1px solid rgba(99,102,241,0.3);
+            width: 90%;
+            max-width: 550px;
+        }
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .sub {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+        .enter-btn {
+            display: inline-block;
+            background: #6366f1;
+            color: white;
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .enter-btn:hover {
+            background: #4f52e0;
+            transform: scale(1.02);
+        }
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #6c727f;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>✨ أهلاً بك يا صديقي ✨</h1>
+    <div class="sub">في المنصة الخاصة بـ <strong>المبرمج مروان رامي</strong></div>
+    <a href="/index" class="enter-btn">🚀 دخول للمنصة</a>
+    <div class="footer">تعلم البرمجة بكل سهولة و احترافية</div>
+</div>
+</body>
+</html>

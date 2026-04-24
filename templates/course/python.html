@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='white'%3E📘%3C/text%3E%3C/svg%3E">
+    <title>منصة خطوة | الدروس يميناً - الشرح يساراً</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Cairo', 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at 30% 10%, #0a0f1e, #03060c);
+    height: 100vh; overflow: hidden; color: #eef4ff;
+}
+.platform {
+    display: flex; flex-direction: row; height: 100vh; width: 100%;
+    padding: 12px; gap: 12px;
+}
+/* main-content مع خلفية داكنة ونصوص فاتحة */
+.main-content {
+    flex: 3;
+    background: radial-gradient(circle at 30% 10%, #0a0f1e, #03060c);
+    backdrop-filter: blur(2px);
+    overflow-y: auto;
+    padding: 2rem 2rem;
+    border-radius: 32px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    color: #e2e8f0;
+    transition: all 0.2s;
+    direction: rtl;
+}
+.lesson-display { max-width: 900px; margin: 0 auto; animation: fadeSlide 0.25s ease-out; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+.lesson-title {
+    font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, #b3e5ff, #81d4fa);
+    background-clip: text; -webkit-background-clip: text;
+    color: transparent;
+    border-right: 5px solid #4fc3f7;
+    padding-right: 1rem; margin-bottom: 1.2rem;
+}
+.lesson-content p { line-height: 1.8; margin-bottom: 1rem; color: #cbd5e1; }
+.lesson-content pre {
+    background: #0a0f1a; color: #f1f5f9; padding: 1rem; border-radius: 20px;
+    overflow-x: auto; margin: 1.2rem 0; direction: ltr; text-align: left;
+    font-family: 'Courier New', monospace; font-size: 0.9rem;
+    border: 1px solid #2d3a4e;
+}
+.lesson-content code {
+    background: #1e293b; padding: 0.2rem 0.5rem; border-radius: 12px;
+    color: #a5f3c3; font-weight: 500;
+}
+.badge-info {
+    background: #1e293b; display: inline-block; padding: 0.3rem 1rem;
+    border-radius: 40px; font-size: 0.8rem; margin-bottom: 1.2rem;
+    color: #b9e6ff; font-weight: 600; border: 1px solid #3b4e6b;
+}
+.lesson-content strong { color: #ffd966; }
+/* القائمة الجانبية (يمين) مع التعديلات المطلوبة */
+.lessons-sidebar {
+    flex: 1; background: rgba(10, 30, 45, 0.85); backdrop-filter: blur(8px);
+    display: flex; flex-direction: column; border-radius: 32px;
+    border: 1px solid rgba(72, 120, 160, 0.3); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    height: 100%; color: #f0f6fe;
+}
+.sidebar-header {
+    padding: 1.5rem 1rem 0.8rem 1rem; border-bottom: 1px solid rgba(100, 150, 190, 0.4);
+    background: rgba(5, 20, 30, 0.6); border-radius: 32px 32px 0 0;
+}
+.sidebar-header h2 { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 10px; color: #ffffff; }
+.sidebar-header h2 i { color: #7ab3e6; }
+.lessons-counter {
+    background: rgba(30, 80, 110, 0.7); border-radius: 60px; padding: 0.25rem 1rem;
+    font-size: 0.75rem; display: inline-block; margin-top: 12px; font-weight: 600; color: #e2f0ff;
+}
+.lessons-list-scroll { flex: 1; overflow-y: auto; padding: 1rem 0.8rem; display: flex; flex-direction: column; gap: 12px; }
+/* ===== التعديلات التي طلبتها هنا ===== */
+.lesson-item {
+    background: rgba(18, 58, 82, 0.8); border: 1px solid rgba(60, 110, 140, 0.6);
+    border-radius: 24px; padding: 0.9rem 1rem; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    justify-content: flex-start;  /* يضمن بداية المحتوى من أقصى اليمين */
+}
+.lesson-item i { font-size: 1.4rem; color: #9ac8ff; width: 36px; text-align: center; }
+.lesson-item .info {
+    flex: 1;
+    text-align: right;  /* محاذاة النص لليمين (بداية السطر) */
+}
+.lesson-item .info h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #ffffff;
+    text-align: right;  /* يبدأ النص من اليمين */
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.4;
+}
+.lesson-item .info p {
+    font-size: 0.7rem; color: #cfe3ff;
+    text-align: right;  /* النص الوصفي أيضاً يبدأ من اليمين */
+}
+.lesson-item:hover { background: rgba(35, 90, 120, 0.9); border-color: #7bb3e6; transform: translateX(-4px); }
+.lesson-item.active {
+    background: linear-gradient(115deg, #2b6c95, #1e5a7e);
+    border-right: 5px solid #ffcd7e; border-left: 1px solid #70b8e0;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+/* ===== نهاية التعديلات ===== */
+.lessons-list-scroll::-webkit-scrollbar { width: 5px; }
+.lessons-list-scroll::-webkit-scrollbar-track { background: #1c4a66; border-radius: 10px; }
+.lessons-list-scroll::-webkit-scrollbar-thumb { background: #6ea5d0; border-radius: 10px; }
+.main-content::-webkit-scrollbar { width: 6px; }
+.main-content::-webkit-scrollbar-track { background: #1e2a3a; }
+.main-content::-webkit-scrollbar-thumb { background: #5d8fb9; border-radius: 12px; }
+footer { text-align: center; font-size: 0.7rem; padding: 1rem; border-top: 1px solid rgba(60, 110, 140, 0.5); color: #b8d4f0; }
+@media (max-width: 780px) {
+    .platform { flex-direction: column; gap: 10px; padding: 10px; }
+    .main-content { flex: none; height: 58%; padding: 1.2rem; }
+    .lessons-sidebar { flex: none; height: 42%; }
+    .sidebar-header { padding: 1rem; }
+    .lesson-title { font-size: 1.6rem; }
+    .lesson-item { padding: 0.7rem; }
+}
+@media (max-width: 480px) {
+    .main-content { padding: 1rem; }
+    .lesson-title { font-size: 1.3rem; }
+    .lesson-item .info h4 { font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+<div class="platform">
+<!-- ======================== START MAIN LESSONS ========================-->
+<main class="main-content" id="mainContentArea">
+        <!-- ======================== START MAIN LESSONS 1 ========================-->
+<div id="lesson1Content" class="lesson-display">
+    <div class="badge-info"><i class="fab fa-python"></i> الدرس التمهيدي</div>
+    <h1 class="lesson-title">كل اللي محتاج تعرفه عن بايثون</h1>
+    <div class="lesson-content">
+        
+        <div style="background: #0f172a; padding: 1rem; border-radius: 20px; margin-bottom: 1.5rem;">
+            <p><i class="fas fa-question-circle" style="color: #facc15;"></i> <strong>ليه تتعلم بايثون أصلاً؟</strong><br>
+            بايثون أسهل لغة ممكن تتعلمها، هتفيدك كتير وهتزود فهمك البرمجي كتير.</p>
+        </div>
+        
+        <p><i class="fas fa-graduation-cap" style="color: #4fc3f7;"></i> <strong>إزاي أتعلم بايثون؟</strong><br>
+        كل الدروس موجودة في القائمة، وهتعرف إزاي تكتب أول كود بنفسك.</p>
+        
+        <p><i class="fas fa-user-astronaut" style="color: #a5f3c3;"></i> <strong>مين اللي اخترع بايثون؟</strong><br>
+        جويدو فان روسم عام 1991.</p>
+        
+        <p><i class="fas fa-chart-line" style="color: #ffb347;"></i> <strong>بايثون هتفيدني في إيه؟ وإيه مجالاتها؟</strong></p>
+        <ul style="color: #cbd5e1; margin-right: 1.5rem; margin-bottom: 1rem;">
+            <li><i class="fas fa-robot"></i> الذكاء الاصطناعي</li>
+            <li><i class="fas fa-chart-bar"></i> تحليل البيانات</li>
+            <li><i class="fas fa-database"></i> استخراج البيانات</li>
+            <li><i class="fas fa-globe"></i> تطوير تطبيقات الويب</li>
+            <li><i class="fas fa-tasks"></i> أتمتة المهام</li>
+            <li><i class="fas fa-code"></i> فهم أي لغة برمجة بعدها بسهولة</li>
+        </ul>
+        
+        <div style="background: #1e293b; padding: 1rem; border-radius: 20px; margin-top: 1rem;">
+            <p><i class="fas fa-lightbulb" style="color: #ffd966;"></i> <strong>أعمل إيه عشان أتقنها؟</strong><br>
+            كل اللي عليك إنك تحل الامتحان على كل درس، وكمان تعمل مشاريع بنفسك حتى لو بسيطة، المهم إنك تكتب كود بإيدك.</p>
+        </div>
+        
+    </div>
+</div>
+
+
+        <!-- ======================== MAIN LESSONS 2 ========================-->
+<div id="lesson2Content" class="lesson-display" style="display: none;">
+    <div class="badge-info"><i class="fas fa-print"></i> الإخراج والإدخال</div>
+    <h1 class="lesson-title">الدرس الثاني: الطباعة والإدخال</h1>
+    <div class="lesson-content">
+        
+        <p><strong>📤 أولاً: دالة الطباعة <code>()print</code></strong><br>
+        تُستخدم لعرض النصوص أو القيم على الشاشة.</p>
+        
+        <pre><code>print("Hello World")</code></pre>
+        <p>🔹 النتيجة: <code>Hello World</code> ستظهر على الشاشة.</p>
+        
+        <p><strong>📥 ثانياً: دالة الإدخال <code>()input</code></strong><br>
+        تُستخدم لاستقبال بيانات يُدخلها المستخدم أثناء تشغيل البرنامج.</p>
+        
+        <pre><code>input("enter your name : ")</code></pre>
+        <p>🔹 سيُطلب من المستخدم إدخال اسمه، ثم يُطبع البرنامج ترحيباً به.</p>
+        
+        <div style="background: #0f172a; border-radius: 16px; padding: 0.8rem; margin-top: 1rem; border-right: 3px solid #ffd966;">
+            <i class="fas fa-lightbulb" style="color: #ffd966;"></i> 
+            <strong>ملاحظة مهمة:</strong> دالة <code>()input</code> ترجع قيمة <strong>نصية (str)</strong> حتى لو كتب المستخدم أرقاماً و ايضا يجب وضع علامة تنصيص "  " داخل الاقواس ()
+        </div>
+        
+    </div>
+</div>
+
+
+        <!-- ======================== MAIN LESSONS 3 ========================-->
+        <div id="lesson3Content" class="lesson-display" style="display: none;">
+            <div class="badge-info">
+            <h1 class="lesson-title"></h1>
+            <div class="lesson-content">
+                <p></p>
+                <pre><code></code></pre>
+                <p><code></code><code></code></p>
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <!-- ======================== MAIN LESSONS 4 ========================-->
+        <div id="lesson4Content" class="lesson-display" style="display: none;">
+            <div class="badge-info"><i class="fas fa-redo-alt"></i></div>
+            <h1 class="lesson-title"></h1>
+            <div class="lesson-content">
+            <p></p>
+                <pre><code></code></pre>
+                <p></p>
+            </div>
+        </div>
+
+
+
+
+        <!-- ======================== MAIN LESSONS 5 ========================-->
+        <div id="lesson4Content" class="lesson-display" style="display: none;">
+            <div class="badge-info"><i class="fas fa-redo-alt"></i></div>
+            <h1 class="lesson-title"></h1>
+            <div class="lesson-content">
+            <p></p>
+                <pre><code></code></pre>
+                <p></p>
+            </div>
+        </div>
+    </main>
+<!-- ======================== END MAIN LESSONS ========================-->
+
+    <!-- القائمة الجانبية (الدروس) على اليمين -->
+    <aside class="lessons-sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-chalkboard-user"></i> قائمه الدروس </h2>
+            <div class="lessons-counter"><i class="far fa-copy"></i> <span id="totalLessonsSpan">5</span> دروس</div>
+        </div>
+
+        <div class="lessons-list-scroll" id="lessonsListStatic">
+<!-- =============================== START LESSONS  ===============================  -->
+        <!-- =============================== LESSON 1 ===============================  -->
+            <div class="lesson-item" data-lesson="1">
+                <i class="fas fa-file-alt"></i>
+                <div class="info">
+                    <h4>الدرس التمهيدي:بايثون</h4>
+                    <p>ليه اتعلم بايثون , هستفاد ايه منها </p>
+                </div>
+            </div>
+
+
+
+
+        <!-- =============================== LESSON 2 ===============================  -->
+            <div class="lesson-item" data-lesson="2">
+                <i class="fas fa-play-circle"></i>
+                <div class="info">
+                    <h4>الدرس الأول:الطباعة والإدخال</h4>
+                    <p>input / print </p>
+                </div>
+            </div>
+
+
+
+        <!-- =============================== LESSON 3 ===============================  -->
+            <div class="lesson-item" data-lesson="=3">
+                <i class="fas fa-code"></i>
+                <div class="info">
+                    <h4>الدرس الثاني: المتغيرات والأنواع</h4>
+                    <p>int, str, float, bool</p>
+                </div>
+            </div>
+
+
+
+        <!-- =============================== LESSON 4 ===============================  -->
+            <div class="lesson-item" data-lesson="4">
+                <i class="fas fa-code-branch"></i>
+                <div class="info">
+                    <h4>الدرس الثالث: الجمل الشرطية</h4>
+                    <p>if-elif-else</p>
+                </div>
+            </div>
+
+
+
+        <!-- =============================== LESSON 5 ===============================  -->
+            <div class="lesson-item" data-lesson="5">
+                <i class="fas fa-sync-alt"></i>
+                <div class="info">
+                    <h4>الدرس الرابع: الحلقات</h4>
+                    <p>for & while</p>
+                </div>
+            </div>
+
+
+
+        <!-- =============================== LESSON 6 ===============================  -->
+            <div class="lesson-item" data-lesson="6">
+                <i class="fas fa-layer-group"></i>
+                <div class="info">
+                    <h4>الدرس الخامس: القوائم والدوال</h4>
+                    <p>list & functions</p>
+                </div>
+            </div>
+
+
+
+<!-- =============================== END LESSONS  ===============================  -->
+
+        </div>
+        <footer>
+            <i class="fas fa-arrow-left"></i> اضغط على درس للاطلاع
+        </footer>
+    </aside>
+</div>
+
+<script>
+    // جافا سكريبت خفيف جداً: فقط لتبديل الدروس (بدون إنشاء القائمة أو المحتوى)
+    (function() {
+        const lessonItems = document.querySelectorAll('.lesson-item');
+        const lessonContents = {
+            1: document.getElementById('lesson1Content'),
+            2: document.getElementById('lesson2Content'),
+            3: document.getElementById('lesson3Content'),
+            4: document.getElementById('lesson4Content'),
+            5: document.getElementById('lesson5Content'),
+            6: document.getElementById('lesson6Content')
+        };
+
+        function showLesson(lessonId) {
+            // إخفاء جميع الدروس
+            for (let key in lessonContents) {
+                if (lessonContents[key]) lessonContents[key].style.display = 'none';
+            }
+            const active = lessonContents[lessonId];
+            if (active) {
+                active.style.display = 'block';
+                const mainArea = document.querySelector('.main-content');
+                if (mainArea) mainArea.scrollTop = 0;
+            }
+            // تمييز الدرس النشط في القائمة
+            lessonItems.forEach(item => {
+                const val = item.getAttribute('data-lesson');
+                if (val == lessonId) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        lessonItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const lessonId = this.getAttribute('data-lesson');
+                if (lessonId) showLesson(parseInt(lessonId));
+            });
+        });
+
+        // عرض الدرس الأول بشكل افتراضي
+        showLesson(1);
+    })();
+</script>
+</body>
+</html>
